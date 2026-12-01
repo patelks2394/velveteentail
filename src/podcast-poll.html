@@ -3,7 +3,7 @@
     <p class="eyebrow">A LITTLE QUESTION FOR YOU</p>
     <h2 id="podcast-poll-heading">Help me shape <em>Pet Tales.</em></h2>
     <p class="podcast-poll-intro">I’m planning a podcast about life with pets, and I’d love to know what you enjoy listening to. Lux and Leo are already supervising.</p>
-    <p class="poll-meta"><span>Anonymous</span><span>About 2 minutes</span></p>
+    <p class="poll-meta"><span>Anonymous</span><span>About 2–3 minutes</span></p>
     <form id="podcast-poll-form">
       <label class="poll-trap" aria-hidden="true">Leave this field blank<input name="website" tabindex="-1" autocomplete="off"></label>
       <fieldset>
@@ -19,7 +19,6 @@
         <label><input type="radio" name="style" value="Structured interview" required> A structured interview</label>
         <label><input type="radio" name="style" value="Casual conversation"> A casual conversation</label>
         <label><input type="radio" name="style" value="A mixture of both"> A mixture of both</label>
-        <label><input type="radio" name="style" value="Storytelling with occasional questions"> Storytelling with occasional questions</label>
       </fieldset>
       <fieldset data-max="3">
         <legend>3. What makes a podcast especially enjoyable for you?</legend>
@@ -30,18 +29,15 @@
         <label><input type="checkbox" name="enjoy" value="Meaningful conversations"> Meaningful or emotional conversations</label>
         <label><input type="checkbox" name="enjoy" value="Learning something new"> Learning something new</label>
         <label><input type="checkbox" name="enjoy" value="Good follow-up questions"> Good follow-up questions</label>
-        <label><input type="checkbox" name="enjoy" value="Storytelling"> Storytelling</label>
       </fieldset>
       <fieldset>
         <legend>4. What might make you stop watching or listening?</legend>
         <p class="poll-hint">Select any that apply.</p>
         <label><input type="checkbox" name="stop" value="Too much small talk"> Too much small talk</label>
         <label><input type="checkbox" name="stop" value="Repetitive conversation"> Repetitive conversation</label>
-        <label><input type="checkbox" name="stop" value="Long introduction"> A long or uninteresting introduction</label>
         <label><input type="checkbox" name="stop" value="Interruptions"> Interruptions</label>
         <label><input type="checkbox" name="stop" value="Too scripted"> It feels too scripted</label>
         <label><input type="checkbox" name="stop" value="Off topic"> The conversation goes off topic</label>
-        <label><input type="checkbox" name="stop" value="Poor audio or video"> Poor audio or video</label>
       </fieldset>
       <fieldset data-max="3">
         <legend>5. Which pet stories would you most like to hear?</legend>
@@ -53,6 +49,11 @@
         <label><input type="checkbox" name="topics" value="Health and wellness"> Health and wellness</label>
         <label><input type="checkbox" name="topics" value="Life changes"> Life changes with a pet</label>
         <label><input type="checkbox" name="topics" value="Adoption stories"> Adoption stories</label>
+      </fieldset>
+      <fieldset>
+        <legend>6. Which podcast or podcast host are you enjoying right now?</legend>
+        <label class="poll-open-label" for="poll-current-podcast">A podcast or host you’ve been enjoying lately <span>Optional</span></label>
+        <textarea id="poll-current-podcast" name="currentlyEnjoying" maxlength="500" rows="2" placeholder="Name a podcast or host…"></textarea>
       </fieldset>
       <fieldset>
         <legend>Any other thoughts?</legend>
@@ -93,6 +94,7 @@
       enjoy:values('enjoy'),
       stop:values('stop'),
       topics:values('topics'),
+      currentlyEnjoying:String(fields.get('currentlyEnjoying')||'').trim(),
       thoughts:String(fields.get('thoughts')||'').trim(),
       website:String(fields.get('website')||'')
     };
