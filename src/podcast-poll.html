@@ -2,7 +2,7 @@
   <div class="podcast-poll-inner">
     <p class="eyebrow">A LITTLE QUESTION FOR YOU</p>
     <h2 id="podcast-poll-heading">Help me shape <em>Pet Tales.</em></h2>
-    <p class="podcast-poll-intro">I’m planning a podcast about life with pets, and I’d love to know what you enjoy listening to. Lux and Leo are already supervising.</p>
+    <p class="podcast-poll-intro">I’m planning a podcast about life with pets, and I’d love to know what you enjoy listening to.</p>
     <p class="poll-meta"><span>Anonymous</span><span>About 2–3 minutes</span></p>
     <form id="podcast-poll-form">
       <label class="poll-trap" aria-hidden="true">Leave this field blank<input name="website" tabindex="-1" autocomplete="off"></label>
@@ -30,17 +30,8 @@
         <label><input type="checkbox" name="enjoy" value="Learning something new"> Learning something new</label>
         <label><input type="checkbox" name="enjoy" value="Good follow-up questions"> Good follow-up questions</label>
       </fieldset>
-      <fieldset>
-        <legend>4. What might make you stop watching or listening?</legend>
-        <p class="poll-hint">Select any that apply.</p>
-        <label><input type="checkbox" name="stop" value="Too much small talk"> Too much small talk</label>
-        <label><input type="checkbox" name="stop" value="Repetitive conversation"> Repetitive conversation</label>
-        <label><input type="checkbox" name="stop" value="Interruptions"> Interruptions</label>
-        <label><input type="checkbox" name="stop" value="Too scripted"> It feels too scripted</label>
-        <label><input type="checkbox" name="stop" value="Off topic"> The conversation goes off topic</label>
-      </fieldset>
       <fieldset data-max="3">
-        <legend>5. Which pet stories would you most like to hear?</legend>
+        <legend>4. Which pet stories would you most like to hear?</legend>
         <p class="poll-hint">Choose up to 3.</p>
         <label><input type="checkbox" name="topics" value="Funny or unexpected stories"> Funny or unexpected stories</label>
         <label><input type="checkbox" name="topics" value="The bond with a pet"> The bond we share with our pets</label>
@@ -51,7 +42,7 @@
         <label><input type="checkbox" name="topics" value="Adoption stories"> Adoption stories</label>
       </fieldset>
       <fieldset>
-        <legend>6. Which podcast or podcast host are you enjoying right now?</legend>
+        <legend>5. Which podcast or podcast host are you enjoying right now?</legend>
         <label class="poll-open-label" for="poll-current-podcast">A podcast or host you’ve been enjoying lately <span>Optional</span></label>
         <textarea id="poll-current-podcast" name="currentlyEnjoying" maxlength="500" rows="2" placeholder="Name a podcast or host…"></textarea>
       </fieldset>
@@ -92,7 +83,6 @@
       length:fields.get('length'),
       style:fields.get('style'),
       enjoy:values('enjoy'),
-      stop:values('stop'),
       topics:values('topics'),
       currentlyEnjoying:String(fields.get('currentlyEnjoying')||'').trim(),
       thoughts:String(fields.get('thoughts')||'').trim(),
