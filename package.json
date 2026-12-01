@@ -8,5 +8,10 @@
     "check": "node scripts/check.mjs",
     "verify": "npm run build && npm run check"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.0"
+  }
 }
