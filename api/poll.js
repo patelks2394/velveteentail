@@ -29,13 +29,14 @@ module.exports = async function handler(req, res) {
   const enjoy = cleanChoices(body.enjoy, 'enjoy', 3);
   const stop = cleanChoices(body.stop, 'stop', 7);
   const topics = cleanChoices(body.topics, 'topics', 3);
+  const currentlyEnjoying = typeof body.currentlyEnjoying === 'string' ? body.currentlyEnjoying.trim().slice(0, 500) : '';
   const thoughts = typeof body.thoughts === 'string' ? body.thoughts.trim().slice(0, 1000) : '';
   if (!enjoy || !stop || !topics) return res.status(400).json({ error: 'Please check your answers and try again.' });
   try {
     const { put } = await import('@vercel/blob');
     await put(`pet-tales-poll/${randomUUID()}.json`, JSON.stringify({
       submittedAt: new Date().toISOString(),
-      answers: { length: body.length, style: body.style, enjoy, stop, topics, thoughts },
+      answers: { length: body.length, style: body.style, enjoy, stop, topics, currentlyEnjoying, thoughts },
     }), {
       access: 'private',
       addRandomSuffix: false,
