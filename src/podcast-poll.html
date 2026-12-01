@@ -1,0 +1,109 @@
+<section id="podcast-poll" class="podcast-poll" aria-labelledby="podcast-poll-heading">
+  <div class="podcast-poll-inner">
+    <p class="eyebrow">A LITTLE QUESTION FOR YOU</p>
+    <h2 id="podcast-poll-heading">Help me shape <em>Pet Tales.</em></h2>
+    <p class="podcast-poll-intro">I’m planning a podcast about life with pets, and I’d love to know what you enjoy listening to. Lux and Leo are already supervising.</p>
+    <p class="poll-meta"><span>Anonymous</span><span>About 2 minutes</span></p>
+    <form id="podcast-poll-form">
+      <label class="poll-trap" aria-hidden="true">Leave this field blank<input name="website" tabindex="-1" autocomplete="off"></label>
+      <fieldset>
+        <legend>1. What episode length do you usually enjoy?</legend>
+        <label><input type="radio" name="length" value="Under 15 minutes" required> Under 15 minutes</label>
+        <label><input type="radio" name="length" value="15–30 minutes"> 15–30 minutes</label>
+        <label><input type="radio" name="length" value="30–45 minutes"> 30–45 minutes</label>
+        <label><input type="radio" name="length" value="45–60 minutes"> 45–60 minutes</label>
+        <label><input type="radio" name="length" value="Over an hour"> Over an hour</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. What kind of conversation would you most enjoy?</legend>
+        <label><input type="radio" name="style" value="Structured interview" required> A structured interview</label>
+        <label><input type="radio" name="style" value="Casual conversation"> A casual conversation</label>
+        <label><input type="radio" name="style" value="A mixture of both"> A mixture of both</label>
+        <label><input type="radio" name="style" value="Storytelling with occasional questions"> Storytelling with occasional questions</label>
+      </fieldset>
+      <fieldset data-max="3">
+        <legend>3. What makes a podcast especially enjoyable for you?</legend>
+        <p class="poll-hint">Choose up to 3.</p>
+        <label><input type="checkbox" name="enjoy" value="Natural chemistry"> Natural chemistry between the people talking</label>
+        <label><input type="checkbox" name="enjoy" value="Humour"> Humour</label>
+        <label><input type="checkbox" name="enjoy" value="Relatable experiences"> Relatable experiences</label>
+        <label><input type="checkbox" name="enjoy" value="Meaningful conversations"> Meaningful or emotional conversations</label>
+        <label><input type="checkbox" name="enjoy" value="Learning something new"> Learning something new</label>
+        <label><input type="checkbox" name="enjoy" value="Good follow-up questions"> Good follow-up questions</label>
+        <label><input type="checkbox" name="enjoy" value="Storytelling"> Storytelling</label>
+      </fieldset>
+      <fieldset>
+        <legend>4. What might make you stop watching or listening?</legend>
+        <p class="poll-hint">Select any that apply.</p>
+        <label><input type="checkbox" name="stop" value="Too much small talk"> Too much small talk</label>
+        <label><input type="checkbox" name="stop" value="Repetitive conversation"> Repetitive conversation</label>
+        <label><input type="checkbox" name="stop" value="Long introduction"> A long or uninteresting introduction</label>
+        <label><input type="checkbox" name="stop" value="Interruptions"> Interruptions</label>
+        <label><input type="checkbox" name="stop" value="Too scripted"> It feels too scripted</label>
+        <label><input type="checkbox" name="stop" value="Off topic"> The conversation goes off topic</label>
+        <label><input type="checkbox" name="stop" value="Poor audio or video"> Poor audio or video</label>
+      </fieldset>
+      <fieldset data-max="3">
+        <legend>5. Which pet stories would you most like to hear?</legend>
+        <p class="poll-hint">Choose up to 3.</p>
+        <label><input type="checkbox" name="topics" value="Funny or unexpected stories"> Funny or unexpected stories</label>
+        <label><input type="checkbox" name="topics" value="The bond with a pet"> The bond we share with our pets</label>
+        <label><input type="checkbox" name="topics" value="Difficult moments"> Difficult moments and honest struggles</label>
+        <label><input type="checkbox" name="topics" value="Training and behaviour"> Training and behaviour</label>
+        <label><input type="checkbox" name="topics" value="Health and wellness"> Health and wellness</label>
+        <label><input type="checkbox" name="topics" value="Life changes"> Life changes with a pet</label>
+        <label><input type="checkbox" name="topics" value="Adoption stories"> Adoption stories</label>
+      </fieldset>
+      <fieldset>
+        <legend>Any other thoughts?</legend>
+        <label class="poll-open-label" for="poll-thoughts">Anything else you’d like me to keep in mind? <span>Optional</span></label>
+        <textarea id="poll-thoughts" name="thoughts" maxlength="1000" rows="3" placeholder="Share anything that comes to mind…"></textarea>
+      </fieldset>
+      <button class="poll-submit" type="submit">Send my answers</button>
+      <p id="poll-status" class="poll-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<style>
+.podcast-poll{padding:70px 24px;background:#f4f0e8;color:#35382f}.podcast-poll-inner{max-width:760px;margin:auto}.podcast-poll .eyebrow{font-size:10px;letter-spacing:1.7px;color:#6b7059}.podcast-poll h2{font:clamp(36px,5vw,54px)/1.12 var(--serif);letter-spacing:-.6px;margin-top:12px}.podcast-poll h2 em{color:#777b60}.podcast-poll-intro{max-width:580px;margin-top:14px;font:16px/1.75 var(--sans);color:#57574d}.poll-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.poll-meta span{padding:7px 11px;border:1px solid #d9d5c8;border-radius:999px;font-size:13px;color:#555548}.podcast-poll form{margin-top:26px}.podcast-poll fieldset{border:0;border-top:1px solid #d8d3c6;padding:20px 0 22px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}.podcast-poll legend{float:left;width:100%;font:20px/1.45 var(--serif);padding:0 0 12px}.podcast-poll fieldset>label:not(.poll-open-label){display:flex;align-items:flex-start;gap:10px;font:15px/1.55 var(--sans);color:#4f5148;cursor:pointer}.podcast-poll input[type=radio],.podcast-poll input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#72785c}.poll-hint{grid-column:1/-1;font:13px/1.5 var(--sans);color:#747366;margin:-4px 0 2px}.poll-open-label{grid-column:1/-1;font:14px/1.6 var(--sans);color:#666357}.poll-open-label span{color:#848172;margin-left:6px}.podcast-poll textarea{grid-column:1/-1;width:100%;min-height:92px;padding:12px 14px;resize:vertical;border:1px solid #d2cdbf;border-radius:2px;background:#fffdf9;color:#35382f;font:15px/1.6 var(--sans)}.podcast-poll textarea:focus-visible,.podcast-poll input:focus-visible,.poll-submit:focus-visible{outline:3px solid #8e9475;outline-offset:3px}.poll-submit{margin-top:4px;padding:13px 21px;background:#687253;color:#fffdf8;font:15px var(--sans);border:0;cursor:pointer}.poll-submit:hover{background:#535e41}.poll-status{min-height:24px;margin-top:12px;font:14px/1.6 var(--sans);color:#4d6240}.poll-status[data-error=true]{color:#8e4035}.poll-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}.brand-reel-art{display:flex;width:72px;height:128px;align-items:center;justify-content:center;background:radial-gradient(ellipse at 24% 20%,#d9dfca 0 18%,transparent 19%),linear-gradient(145deg,#737b60,#d8c9b5 55%,#ad816d);color:#fffdf7;font:italic 20px var(--serif);text-shadow:0 1px 4px #0007}.brand-reel-art span{padding:7px;border-top:1px solid #fff9;border-bottom:1px solid #fff9}.brand-reel-copy{flex:1}
+@media(max-width:600px){.podcast-poll{padding:48px 22px}.podcast-poll fieldset{grid-template-columns:1fr;gap:10px;padding-block:18px}.podcast-poll legend{font-size:19px}.podcast-poll-intro{font-size:15px}.podcast-poll fieldset>label:not(.poll-open-label){font-size:15px}.poll-submit{width:100%;min-height:48px}}
+</style>
+<script>
+(() => {
+  const form=document.querySelector('#podcast-poll-form');
+  if(!form)return;
+  const status=document.querySelector('#poll-status');
+  const limited=new Set(['enjoy','topics']);
+  form.querySelectorAll('fieldset[data-max]').forEach(group=>{
+    const limit=Number(group.dataset.max);
+    group.querySelectorAll('input[type=checkbox]').forEach(box=>box.addEventListener('change',()=>{
+      const chosen=[...group.querySelectorAll('input[type=checkbox]:checked')];
+      status.textContent='';
+      if(chosen.length>limit){box.checked=false;status.textContent='Please choose up to 3 for this question.';}
+    }));
+  });
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    const fields=new FormData(form);
+    const values=name=>fields.getAll(name);
+    const payload={
+      length:fields.get('length'),
+      style:fields.get('style'),
+      enjoy:values('enjoy'),
+      stop:values('stop'),
+      topics:values('topics'),
+      thoughts:String(fields.get('thoughts')||'').trim(),
+      website:String(fields.get('website')||'')
+    };
+    const button=form.querySelector('button[type=submit]');
+    button.disabled=true;button.textContent='Sending…';status.dataset.error='false';status.textContent='';
+    try{
+      const response=await fetch('/api/poll',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      if(!response.ok)throw new Error('submit');
+      form.reset();status.textContent='Thank you. Your answers have been added anonymously.';
+    }catch(_){status.dataset.error='true';status.textContent='Your answers could not be sent just now. Please try again in a moment.';}
+    finally{button.disabled=false;button.textContent='Send my answers';}
+  });
+})();
+</script>
