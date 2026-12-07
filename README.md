@@ -6,9 +6,10 @@ A small diary of life with Lux & Leo, with seasonal photograph collections and f
 
 ## Build and check
 
-Requires Node.js 22 or newer. There are no third-party package dependencies.
+Requires Node.js 24. Install the pinned package dependencies before running the checks.
 
 ```sh
+npm install
 npm run verify
 ```
 
