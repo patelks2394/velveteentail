@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const content = JSON.parse(fs.readFileSync(path.join(root, 'content/site.json'), 'utf8'));
 const html = fs.readFileSync(path.join(root, 'src/template.html'), 'utf8');
-const pollMarkup = fs.readFileSync(path.join(root, 'src/podcast-poll.html'), 'utf8');
 const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url = value => { const u = new URL(value); if (!['https:', 'http:'].includes(u.protocol)) throw new Error('Only HTTP links are allowed'); return escape(u.href); };
 const entries = [...content.entries].sort((a,b) => b.date.localeCompare(a.date));
@@ -82,7 +81,7 @@ const replacements = {
  ROBOTS:isPreview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large', STRUCTURED_DATA:structuredData,
  RUNTIME_DATA:JSON.stringify({photos:content.photos,collections,featuredPhotoIds:collection.photoIds}).replace(/</g,'\\u003c')
 };
-const output = html.replace('</main>', pollMarkup + '\\n  </main>').replace(/\{\{([A-Z_]+)\}\}/g, (_,key) => {if(!(key in replacements))throw new Error('Unknown template key: '+key);return replacements[key];});
+const output = html.replace(/\{\{([A-Z_]+)\}\}/g, (_,key) => {if(!(key in replacements))throw new Error('Unknown template key: '+key);return replacements[key];});
 fs.writeFileSync(path.join(root,'dist/index.html'), output);
 fs.writeFileSync(path.join(root,'dist/robots.txt'), isPreview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 fs.writeFileSync(path.join(root,'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(origin)}/</loc></url></urlset>\n`);
