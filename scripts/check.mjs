@@ -34,12 +34,16 @@ for (const photo of content.photos) {
 assert.equal(content.featuredCollection.id, 'autumn', 'The featured carousel should belong to the Autumn collection');
 for (const photoId of content.featuredCollection.photoIds) assert.equal(content.photos.find(photo => photo.id === photoId)?.collection, 'autumn', `Featured photo is not in Autumn: ${photoId}`);
 assert.equal(content.featuredCollection.photoIds.length, 11, 'The autumn walk carousel should feature all eleven new photos');
-assert.equal(content.brandReels?.length, 2, 'Expected Optimeal and PettiChat brand reels');
+assert.equal(content.brandReels?.length, 3, 'Expected Optimeal, PettiChat and Kitty Lawn brand reels');
 for (const reel of content.brandReels) {
- requireAsset(reel.image);
- assert(/^https:\/\/www\.instagram\.com\/reel\//.test(reel.url), `Invalid brand Reel URL: ${reel.brand}`);
+ if (reel.image) requireAsset(reel.image);
+ assert(/^https:\/\/www\.instagram\.com\/(reel|share)\//.test(reel.url), `Invalid brand Reel URL: ${reel.brand}`);
  assert(html.includes(reel.url) && html.includes(reel.brand), `Missing brand Reel card: ${reel.brand}`);
 }
+const kittyLawn = content.affiliateLinks.find(item => item.name === 'Kitty Lawn');
+assert(kittyLawn?.url === 'https://kittylawn.com/velveteentails' && kittyLawn.code === 'VELVETEENTAILS', 'Kitty Lawn affiliate details are missing');
+assert(kittyLawn.description.includes('10% off') && html.includes(kittyLawn.code), 'Kitty Lawn discount is missing');
+assert(content.brandReels.some(reel => reel.brand === 'Kitty Lawn' && reel.url === 'https://www.instagram.com/share/Gy7sC_teH'), 'Kitty Lawn Reel is missing');
 assert(html.includes(content.autumnIntroReel.url.replaceAll('&', '&amp;')) && html.includes('It was time to show them fall.'), 'The seasonal Reel link and introduction are missing');
 assert.equal(new Set(content.entries.map(entry => entry.id)).size, content.entries.length, 'Duplicate diary entry IDs');
 for (const entry of content.entries) {

@@ -494,6 +494,14 @@
       "url": "https://pettichat.kckb.me/f8eec29b",
       "code": "KOUSIK2026-9M5",
       "sourceNote": "Affiliate URL and code from the Kickbooster offer email dated 24 August 2026. No current discount amount is claimed on the site."
+    },
+    {
+      "name": "Kitty Lawn",
+      "category": "A little indoor grass",
+      "description": "Bring a little of the outdoors inside with fresh grass for your cats. Use code VELVETEENTAILS for 10% off.",
+      "url": "https://kittylawn.com/velveteentails",
+      "code": "VELVETEENTAILS",
+      "sourceNote": "Affiliate link and 10% audience discount confirmed by Kitty Lawn on 18 December 2026."
     }
   ],
   "affiliateDisclosure": "Links marked “affiliate” may earn us a small commission if you shop through them, at no extra cost to you. Thank you for supporting our little corner of the internet.",
@@ -545,6 +553,11 @@
       "url": "https://www.instagram.com/reel/DcUyOdky3lO/?cplk=MWFtcHJmMWJqZGF1cg==",
       "image": "assets/brand-pettichat-reel.webp",
       "alt": "PettiChat Reel cover: Leo looking to the side, with “what my cat has been saying…” on screen."
+    },
+    {
+      "brand": "Kitty Lawn",
+      "title": "A little lawn for Lux & Leo.",
+      "url": "https://www.instagram.com/share/Gy7sC_teH"
     }
   ]
 }
